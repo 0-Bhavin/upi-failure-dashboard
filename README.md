@@ -57,6 +57,15 @@ Based on June to November 2026. 35 of the 50 banks need action.
 ├── images/        dashboard screenshots
 └── docs/          upi_powerbi_build_guide.md
 ```
+## Data source
+Data comes from the National Payments Corporation of India (NPCI): [UPI Ecosystem Statistics](https://www.npci.org.in/what-we-do/upi/upi-ecosystem-statistics), top 50 remitter banks. Older months are in the [archives](https://www.npci.org.in/what-we-do/upi/upi-ecosystem-statistics/archives).
+ 
+| File | One row per | Main columns |
+|---|---|---|
+| [`upi_clean.csv`](data/upi_clean.csv) | bank and month | `month_date`, `bank_name`, `bank_type`, `total_volume_mn`, `approved_mn`, `td_failed_mn`, `bd_failed_mn`, `debit_reversal_mn`, `period` |
+| [`upi_bank_summary.csv`](data/upi_bank_summary.csv) | bank, June to November 2026 | `td_rate`, `bd_rate`, `td_change_pp`, `recoverable_mn_per_month`, `action` |
+ 
+Columns ending in `_mn` are in millions. `td_rate` and `bd_rate` are percentages (0.5 means 0.5%).
 
 ## How to open
 1. Open `powerbi/upi.pbip` in Power BI Desktop.
