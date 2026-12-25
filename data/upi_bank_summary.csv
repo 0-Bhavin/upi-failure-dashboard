@@ -1,0 +1,51 @@
+bank_name,total_volume_mn,td_failed_mn,bd_failed_mn,months,td_rate,bd_rate,td_change_pp,recoverable_mn_per_month,action
+State Bank of India,40616.68,189.4043,3778.383,6,0.4663,9.3025,0.2289,14.7541,Escalate system reliability
+Central Bank of India,2847.87,27.5594,366.4659,6,0.9677,12.8681,-0.0055,3.4144,Fix systems and user flow
+Punjab National Bank,9122.72,36.8689,1027.9701,6,0.4041,11.2682,-0.102,2.3685,Fix systems and user flow
+Baroda U.P. Bank,660.88,15.7483,60.155,6,2.3829,9.1023,-4.0255,2.3511,Escalate system reliability
+Rajasthan Marudhara Gramin Bank,460.45,7.832,72.609,6,1.701,15.7691,-0.5695,1.1147,Fix systems and user flow
+India Post Payments Bank,5607.99,20.6089,1056.7257,6,0.3675,18.8432,-0.1656,1.1134,Fix systems and user flow
+Telangana Grameena Bank,344.73,7.2961,45.9792,6,2.1165,13.3377,0.2794,1.0733,Fix systems and user flow
+Canara Bank,7641.2,24.9838,706.6601,6,0.327,9.248,-0.0074,1.0009,Escalate system reliability
+Punjab and Sind Bank,460.58,7.0852,62.0176,6,1.5383,13.4651,0.9968,0.9902,Fix systems and user flow
+Bank of Baroda,10837.67,31.9462,1498.6354,6,0.2948,13.828,0.2339,0.8381,Fix systems and user flow
+Maharashtra Gramin Bank,277.6,4.1715,40.2636,6,1.5027,14.5042,-0.2296,0.5803,Fix systems and user flow
+IDBI Bank,1440.66,6.8695,134.5546,6,0.4768,9.3398,0.1394,0.5485,Escalate system reliability
+Bank of India,4726.19,14.1278,455.3246,6,0.2989,9.6341,0.0725,0.3982,Escalate system reliability
+NSDL Payments Bank,491.46,3.5373,110.6014,6,0.7197,22.5047,-1.6448,0.3861,Fix systems and user flow
+ESAF Small Finance Bank,229.16,2.7128,10.8583,6,1.1838,4.7383,0.3289,0.3573,Escalate system reliability
+Tamilnad Mercantile Bank,430.46,2.719,38.9722,6,0.6317,9.0536,0.1005,0.275,Escalate system reliability
+Kerala Gramin Bank,411.7,2.595,30.2985,6,0.6303,7.3594,0.3222,0.2621,Escalate system reliability
+IndusInd Bank,1658.6,5.6241,250.1766,6,0.3391,15.0836,0.1643,0.2508,Fix systems and user flow
+Sarva Haryana Gramin Bank,198.75,1.6564,24.2273,6,0.8334,12.1898,-0.5129,0.1938,Fix systems and user flow
+Karnataka Gramin Bank,404.56,1.8995,48.1323,6,0.4695,11.8974,-0.9176,0.1491,Fix systems and user flow
+Saraswat Co-operative Bank,218.03,1.2581,15.1139,6,0.577,6.932,0.0117,0.1194,Escalate system reliability
+Equitas Small Finance Bank,184.97,0.8195,23.5785,6,0.443,12.7472,0.3539,0.06,Fix systems and user flow
+Fino Payments Bank,1775.83,4.747,418.8622,6,0.2673,23.5868,-0.0808,0.0561,Fix systems and user flow
+Ujjivan Small Finance Bank,418.14,1.298,59.5612,6,0.3104,14.2443,0.0352,0.0432,Fix systems and user flow
+Bandhan Bank,655.0,1.6534,42.2198,6,0.2524,6.4458,-0.1931,0.0044,Escalate system reliability
+South Indian Bank,541.25,0.5893,38.5411,6,0.1089,7.1208,-0.0444,0.0,Monitor
+Tri O Tech Solutions,1322.84,0.0,0.0,6,0.0,0.0,0.0,0.0,Monitor
+UCO Bank,2211.88,1.7216,282.9079,6,0.0778,12.7904,-0.032,0.0,"Improve PIN, balance and limit messages"
+Union Bank of India,9475.57,19.5161,1008.2964,6,0.206,10.641,0.0363,0.0,"Improve PIN, balance and limit messages"
+One MobiKwik Systems,187.9,0.0,0.0,6,0.0,0.0,0.0,0.0,Monitor
+Yes Bank,1067.62,1.3106,83.8235,6,0.1228,7.8514,0.0037,0.0,Monitor
+AU Small Finance Bank,619.39,1.042,90.5549,6,0.1682,14.62,-0.1072,0.0,"Improve PIN, balance and limit messages"
+Jammu & Kashmir Bank,783.18,1.2065,60.4647,6,0.154,7.7204,-0.0544,0.0,Monitor
+Kotak Mahindra Bank,7224.7,6.1357,820.6793,6,0.0849,11.3594,0.0558,0.0,"Improve PIN, balance and limit messages"
+HDFC Bank,10576.22,1.7852,752.8028,6,0.0169,7.1179,-0.0221,0.0,Monitor
+Axis Bank,6481.62,0.6618,466.4104,6,0.0102,7.1959,0.005,0.0,Monitor
+Bank of Maharashtra,1645.27,1.325,159.9463,6,0.0805,9.7216,-0.095,0.0,Monitor
+Chaitanya Godavari Grameena Bank,337.35,0.8008,37.962,6,0.2374,11.253,-0.8058,0.0,"Improve PIN, balance and limit messages"
+City Union Bank,400.05,0.6458,35.1452,6,0.1614,8.7852,-0.0084,0.0,Monitor
+DBS Bank India,194.99,0.3195,18.371,6,0.1638,9.4215,0.0437,0.0,Monitor
+Federal Bank,1849.89,2.7053,189.1614,6,0.1462,10.2256,0.0815,0.0,"Improve PIN, balance and limit messages"
+ICICI Bank,4914.22,9.0523,239.965,6,0.1842,4.8831,0.0785,0.0,Monitor
+Karur Vysya Bank,690.34,1.5308,54.429,6,0.2217,7.8844,0.0435,0.0,Monitor
+IDFC FIRST Bank,1066.34,0.7433,80.7738,6,0.0697,7.5749,-0.0243,0.0,Monitor
+Indian Bank,5148.14,8.8483,617.6955,6,0.1719,11.9984,-0.0223,0.0,"Improve PIN, balance and limit messages"
+Indian Overseas Bank,2892.44,6.7138,289.3071,6,0.2321,10.0022,0.0025,0.0,Monitor
+Airtel Payments Bank,4570.28,8.7699,1086.9417,6,0.1919,23.7828,-0.0622,0.0,"Improve PIN, balance and limit messages"
+Jio Payments Bank,604.91,1.4778,134.1076,6,0.2443,22.1698,-0.4771,0.0,"Improve PIN, balance and limit messages"
+Karnataka Bank,1019.35,0.8665,105.9988,6,0.085,10.3987,-0.116,0.0,"Improve PIN, balance and limit messages"
+slice Small Finance Bank,696.55,0.3659,39.1701,6,0.0525,5.6234,-0.0595,0.0,Monitor
