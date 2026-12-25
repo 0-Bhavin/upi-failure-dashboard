@@ -1,0 +1,110 @@
+table upi_bank_summary
+	lineageTag: 19cd36d5-379c-4f37-85b6-db240ee58d45
+
+	column bank_name
+		dataType: string
+		lineageTag: 9583dc61-e17b-4874-9968-4aeb73c58d88
+		summarizeBy: none
+		sourceColumn: bank_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_volume_mn
+		dataType: double
+		lineageTag: cbd12a65-c033-41ae-bd03-b469d0b8f4c6
+		summarizeBy: sum
+		sourceColumn: total_volume_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column td_failed_mn
+		dataType: double
+		lineageTag: 512d9295-e368-4aa3-b81e-a364634b01ae
+		summarizeBy: sum
+		sourceColumn: td_failed_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bd_failed_mn
+		dataType: double
+		lineageTag: 34a125d7-c173-47da-8bf1-b5899291cf25
+		summarizeBy: sum
+		sourceColumn: bd_failed_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column months
+		dataType: int64
+		formatString: 0
+		lineageTag: 5bd77e30-9cf6-4210-ac2c-c39bcea9a7d5
+		summarizeBy: sum
+		sourceColumn: months
+
+		annotation SummarizationSetBy = Automatic
+
+	column td_rate
+		dataType: double
+		lineageTag: 2ece8413-2ac9-4160-b30b-48c879472861
+		summarizeBy: sum
+		sourceColumn: td_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bd_rate
+		dataType: double
+		lineageTag: 1af26513-7229-4aeb-b08f-a607fdbbe070
+		summarizeBy: sum
+		sourceColumn: bd_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column td_change_pp
+		dataType: double
+		lineageTag: 0712aaca-ace4-4410-bddc-c1122dd5ae71
+		summarizeBy: sum
+		sourceColumn: td_change_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recoverable_mn_per_month
+		dataType: double
+		lineageTag: e34f9c06-eacf-4544-a0c1-696609947156
+		summarizeBy: sum
+		sourceColumn: recoverable_mn_per_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column action
+		dataType: string
+		lineageTag: 082b9419-9208-414c-8a52-e8e3e6030d85
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	partition upi_bank_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\praja\Documents\Obsidian Vault\Power BI Project\upi_dashboard\upi_bank_summary.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"bank_name", type text}, {"total_volume_mn", type number}, {"td_failed_mn", type number}, {"bd_failed_mn", type number}, {"months", Int64.Type}, {"td_rate", type number}, {"bd_rate", type number}, {"td_change_pp", type number}, {"recoverable_mn_per_month", type number}, {"action", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

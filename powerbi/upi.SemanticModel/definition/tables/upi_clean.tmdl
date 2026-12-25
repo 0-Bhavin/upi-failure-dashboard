@@ -1,0 +1,128 @@
+table upi_clean
+	lineageTag: 987214c7-6485-442f-b48d-8fcb6296ad60
+
+	column month_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 928a3deb-5521-49bd-be92-72902ff850db
+		summarizeBy: none
+		sourceColumn: month_date
+
+		variation Variation
+			isDefault
+			relationship: f5a6f839-bc39-4e0d-843a-a83fbd85442c
+			defaultHierarchy: LocalDateTable_1fc57d90-5d29-46af-971e-c324d62f7313.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column bank_name
+		dataType: string
+		lineageTag: 0675a056-ea27-442a-9b61-b31255a3c9b8
+		summarizeBy: none
+		sourceColumn: bank_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_type
+		dataType: string
+		lineageTag: 25c92bf8-c80c-4d18-a766-4d3bc10c4efc
+		summarizeBy: none
+		sourceColumn: bank_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_volume_mn
+		dataType: double
+		lineageTag: 0aaca0e3-7ad7-41e0-a481-56f2dd191b6c
+		summarizeBy: sum
+		sourceColumn: total_volume_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column approved_mn
+		dataType: double
+		lineageTag: 2bdd3613-665b-47e9-bdaa-08239753dd5b
+		summarizeBy: sum
+		sourceColumn: approved_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column td_failed_mn
+		dataType: double
+		lineageTag: 6d02c7c5-37cc-4d9c-866b-b9479e0a826b
+		summarizeBy: sum
+		sourceColumn: td_failed_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bd_failed_mn
+		dataType: double
+		lineageTag: 882f4f19-4ab6-4d13-82ff-4cc3e1b6b0e7
+		summarizeBy: sum
+		sourceColumn: bd_failed_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column debit_reversal_mn
+		dataType: double
+		lineageTag: 565c8cea-461b-4fc7-ac79-c677b22d98a0
+		summarizeBy: sum
+		sourceColumn: debit_reversal_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column period
+		dataType: string
+		lineageTag: 63768347-e928-4df2-a14d-7c4337f16712
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(upi_clean[month_date])
+		formatString: 0
+		lineageTag: 771fcffe-1d64-4af3-b922-af0f0e56d929
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT(upi_clean[month_date], "MMM yy")
+		lineageTag: 095650ee-146a-4068-9b9c-7007ef9dded5
+		summarizeBy: none
+		sortByColumn: 'Month Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Sort' = YEAR(upi_clean[month_date]) * 100 + MONTH(upi_clean[month_date])
+		formatString: 0
+		lineageTag: f759ebe3-59f4-445d-afdf-84f69bcfb093
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition upi_clean = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\praja\Documents\Obsidian Vault\Power BI Project\upi_dashboard\upi_clean.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month_date", type date}, {"bank_name", type text}, {"bank_type", type text}, {"total_volume_mn", type number}, {"approved_mn", type number}, {"td_failed_mn", type number}, {"bd_failed_mn", type number}, {"debit_reversal_mn", type number}, {"period", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

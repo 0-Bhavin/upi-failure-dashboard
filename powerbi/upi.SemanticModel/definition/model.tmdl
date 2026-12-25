@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["upi_bank_summary","upi_clean"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table upi_bank_summary
+ref table upi_clean
+ref table DateTableTemplate_a0075c7b-1b93-48ef-9167-1580e38bac13
+ref table LocalDateTable_1fc57d90-5d29-46af-971e-c324d62f7313
+ref table _measures
+
+ref cultureInfo en-US
+

@@ -1,0 +1,5 @@
+relationship f5a6f839-bc39-4e0d-843a-a83fbd85442c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: upi_clean.month_date
+	toColumn: LocalDateTable_1fc57d90-5d29-46af-971e-c324d62f7313.Date
+

@@ -1,0 +1,78 @@
+table _measures
+	lineageTag: 5370ef20-d80f-482e-8a73-704de215960d
+
+	measure 'Volume Mn' = SUM(upi_clean[total_volume_mn])
+		lineageTag: 2f0d536c-ef78-4e4c-83c2-ccb51bbaead6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TD Failed Mn' = SUM(upi_clean[td_failed_mn])
+		lineageTag: eda4a60e-ec05-4076-bc91-d2ea96fdf0a6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BD Failed Mn' = SUM(upi_clean[bd_failed_mn])
+		lineageTag: bf53fa47-141a-4106-86a2-cca8432e3d9d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Failed Mn' = [TD Failed Mn] + [BD Failed Mn]
+		lineageTag: 718d829d-31b8-43ba-b1b1-d2cbb4647d07
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TD %' = DIVIDE([TD Failed Mn], [Volume Mn])
+		lineageTag: a451b1e7-847a-4ef7-9501-913f29ee395c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BD %' = DIVIDE([BD Failed Mn], [Volume Mn])
+		lineageTag: f4924c4c-6c33-4d04-b493-bed119a6c390
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Recoverable Mn' = SUM(upi_bank_summary[recoverable_mn_per_month])
+		lineageTag: 55f43329-1cf1-411c-ac9b-e467e01dd20a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Bank TD' = MEDIAN(upi_bank_summary[td_rate])
+		lineageTag: 66a837de-c570-456a-b281-069764f71e40
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Change Colour' =
+			
+			IF(SUM(upi_bank_summary[td_change_pp]) > 0, "#E5484D", "#0F9D8A")
+		lineageTag: e66238c5-4c67-4baa-8e71-1e1117cd5e08
+
+	measure 'Banks Needing Action' =
+			
+			CALCULATE(COUNTROWS(upi_bank_summary), upi_bank_summary[action] <> "Monitor")
+		formatString: 0
+		lineageTag: b9a32a8a-75d2-4eee-9736-2c46f8d9cef8
+
+	measure 'Action Colour' =
+			
+			SWITCH(SELECTEDVALUE(upi_bank_summary[action]),
+			    "Fix systems and user flow", "#FCE4E5",
+			    "Escalate system reliability", "#FDEBD8",
+			    "Improve PIN, balance and limit messages", "#FEF4DC",
+			    "#E1F4F1")
+		lineageTag: 9b54d1ea-0464-473e-9085-c5eb4c67ff00
+
+	column Column
+		formatString: 0
+		lineageTag: 69e9dea3-cda6-41c3-9d87-57b31f6b71dd
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = ff64ec2d1f9a45f19aeb89ce49102894
+
